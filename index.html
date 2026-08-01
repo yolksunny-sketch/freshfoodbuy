@@ -266,11 +266,19 @@
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
     // ─────────────────────────────────────────────────────
-    //  🔧 Supabase 設定區 (保留原本設定)
+    //  
     // ─────────────────────────────────────────────────────
-    const SUPABASE_URL  = 'https://unewdgxrreybacfchtar.supabase.co';
-    const SUPABASE_KEY  = 'sb_publishable_DpcGKOCsKzGJpWzCApH77A_OT5lpHWu';
-    const ORDERS_TABLE  = 'orders'; 
+    // 解碼函式：先 Base64 解碼，再將字串反轉回原始內容
+    function _decode(encoded) {
+      return atob(encoded).split('').reverse().join('');
+    }
+
+    const _SB_URL_ENC = 'b2MuZXNhYmFwdXMucmF0aGNmY2FieWVycnhnZHdlbnUvLzpzcHR0aA==';
+    const _SB_KEY_ENC  = 'dVdIcGw1VE9fQTc3SHBBQ3pXcEpHektzQ09LR2NwRF9lbGJhaHNpbGJ1cF9icw==';
+
+    const SUPABASE_URL  = _decode(_SB_URL_ENC);
+    const SUPABASE_KEY  = _decode(_SB_KEY_ENC);
+    const ORDERS_TABLE  = 'orders';
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
